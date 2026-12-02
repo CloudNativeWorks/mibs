@@ -7,27 +7,38 @@ CERTAUTOPILOT-MIB DEFINITIONS ::= BEGIN
 --
 -- SMI module of the CertAutoPilot product family.
 --
--- This revision defines the registration structure of the
--- CertAutoPilot branch only. It defines no managed objects and no
--- notifications. They are added in later revisions as the
--- product's SNMP support is specified.
+-- It defines the notifications CertAutoPilot sends through an SNMP
+-- notification channel (SNMPv2c or SNMPv3, trap or inform), and the
+-- objects those notifications carry. It defines no objects that can be
+-- read with GET.
 --
 -- CertAutoPilot branch: 1.3.6.1.4.1.67885.2 (certAutoPilot)
 --
---   certAutoPilot.0  certAutoPilotNotifications  NOTIFICATION-TYPE definitions
---   certAutoPilot.1  certAutoPilotObjects        managed objects
---   certAutoPilot.2  certAutoPilotConformance    compliance statements and groups
---   certAutoPilot.3  certAutoPilotIdentities     identity values, such as sysObjectID
+--   certAutoPilot.0      certAutoPilotNotifications  one NOTIFICATION-TYPE per event type
+--   certAutoPilot.1      certAutoPilotObjects        managed objects
+--   certAutoPilot.1.1    certAutoPilotEventObjects   objects carried by the notifications
+--   certAutoPilot.2      certAutoPilotConformance    compliance statements and groups
+--   certAutoPilot.3      certAutoPilotIdentities     identity values, such as sysObjectID
+--
+-- Notification numbers are grouped by area: 1-19 certificates, 20-29
+-- the chain catalogue, 30-39 distribution and jobs, 40-49 tracked
+-- domains, 50-59 approvals, 60-79 discovery, 99 the test notification.
 --
 
 IMPORTS
-    MODULE-IDENTITY
+    MODULE-IDENTITY, OBJECT-TYPE, NOTIFICATION-TYPE, Integer32
         FROM SNMPv2-SMI           -- RFC 2578
+    DateAndTime
+        FROM SNMPv2-TC            -- RFC 2579
+    MODULE-COMPLIANCE, OBJECT-GROUP, NOTIFICATION-GROUP
+        FROM SNMPv2-CONF          -- RFC 2580
+    SnmpAdminString
+        FROM SNMP-FRAMEWORK-MIB   -- RFC 3411
     certAutoPilot, cnwModuleIds
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612020000Z"
+    LAST-UPDATED "202612021200Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -39,9 +50,21 @@ certAutoPilotMIB MODULE-IDENTITY
     DESCRIPTION
         "The SMI module of the CertAutoPilot product family.
 
-        This revision defines the registration structure of the
-        CertAutoPilot branch. It defines no managed objects and no
-        notifications."
+        It defines the notifications CertAutoPilot sends through an
+        SNMP notification channel, one per event type, and the
+        objects they carry. Every notification carries the event
+        objects listed in its OBJECTS clause, in that order, after
+        sysUpTime.0 and snmpTrapOID.0. A notification about a
+        certificate may also carry certAutoPilotCertificateName,
+        certAutoPilotPrimaryDomain, certAutoPilotExpiresAt and
+        certAutoPilotDaysLeft after them, when the values are known.
+
+        Text objects are UTF-8. Load this module in the receiver so
+        that they are shown as text rather than as hexadecimal."
+    REVISION      "202612021200Z"
+    DESCRIPTION
+        "Added the event notifications, the objects they carry, and
+        their conformance information."
     REVISION      "202612020000Z"
     DESCRIPTION
         "Initial version."
@@ -55,4 +78,1007 @@ certAutoPilotIdentities    OBJECT IDENTIFIER ::= { certAutoPilot 3 }
 certAutoPilotCompliances   OBJECT IDENTIFIER ::= { certAutoPilotConformance 1 }
 certAutoPilotGroups        OBJECT IDENTIFIER ::= { certAutoPilotConformance 2 }
 
+certAutoPilotEventObjects  OBJECT IDENTIFIER ::= { certAutoPilotObjects 1 }
+
+--
+-- Objects carried by the notifications
+--
+
+certAutoPilotEventType OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (1..64))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The CertAutoPilot event type, for example cert.expiring_soon,
+        or test for a test notification."
+    ::= { certAutoPilotEventObjects 1 }
+
+certAutoPilotSeverity OBJECT-TYPE
+    SYNTAX      INTEGER {
+                    info(1),
+                    warning(2),
+                    critical(3)
+                }
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The severity of the event. Managers must tolerate values added
+        later."
+    ::= { certAutoPilotEventObjects 2 }
+
+certAutoPilotEventId OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..64))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "An identifier of this delivery. It stays the same when
+        CertAutoPilot sends the same notification again, so a manager
+        can drop duplicates."
+    ::= { certAutoPilotEventObjects 3 }
+
+certAutoPilotEventTime OBJECT-TYPE
+    SYNTAX      DateAndTime
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "When the event happened, in UTC."
+    ::= { certAutoPilotEventObjects 4 }
+
+certAutoPilotProjectName OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..255))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The name of the CertAutoPilot project the event belongs to.
+        Empty for an event that belongs to no project. The agent may
+        shorten the value to keep the notification within one
+        datagram."
+    ::= { certAutoPilotEventObjects 5 }
+
+certAutoPilotResourceType OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..32))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The kind of resource the event is about, for example
+        certificate, distribution, domain, approval_request or
+        discovered_certificate. Empty when the event is about no
+        single resource."
+    ::= { certAutoPilotEventObjects 6 }
+
+certAutoPilotResourceId OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..64))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The identifier of the resource. Together with
+        certAutoPilotResourceType it pairs a notification with the one
+        that clears it."
+    ::= { certAutoPilotEventObjects 7 }
+
+certAutoPilotResourceName OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..255))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The name of the resource as CertAutoPilot shows it. The agent
+        may shorten the value to keep the notification within one
+        datagram."
+    ::= { certAutoPilotEventObjects 8 }
+
+certAutoPilotSummary OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..255))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "A one-line description of the event: the subject of the
+        notification template. The agent may shorten the value to keep
+        the notification within one datagram."
+    ::= { certAutoPilotEventObjects 9 }
+
+certAutoPilotDetailUrl OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..255))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "A link to the resource in the CertAutoPilot web interface.
+        Empty when CertAutoPilot has no public address configured."
+    ::= { certAutoPilotEventObjects 10 }
+
+certAutoPilotNodeName OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..64))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The name of the CertAutoPilot node that sent the notification.
+        In a cluster any node may send it; the datagram's source
+        address can also be rewritten by NAT on the way."
+    ::= { certAutoPilotEventObjects 11 }
+
+certAutoPilotCertificateName OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..255))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The name of the certificate the event is about."
+    ::= { certAutoPilotEventObjects 12 }
+
+certAutoPilotPrimaryDomain OBJECT-TYPE
+    SYNTAX      SnmpAdminString (SIZE (0..255))
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "The primary domain name of the certificate."
+    ::= { certAutoPilotEventObjects 13 }
+
+certAutoPilotExpiresAt OBJECT-TYPE
+    SYNTAX      DateAndTime
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "When the certificate expires, in UTC."
+    ::= { certAutoPilotEventObjects 14 }
+
+certAutoPilotDaysLeft OBJECT-TYPE
+    SYNTAX      Integer32 (-36500..36500)
+    UNITS       "days"
+    MAX-ACCESS  accessible-for-notify
+    STATUS      current
+    DESCRIPTION
+        "Whole days until the certificate expires; negative once it has
+        expired."
+    ::= { certAutoPilotEventObjects 15 }
+
+--
+-- Notifications
+--
+
+certAutoPilotCertIssued NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a certificate was issued for the first time.
+        certAutoPilotEventType is cert.issued. It clears
+        certAutoPilotCertIssuanceFailed for the same certificate."
+    ::= { certAutoPilotNotifications 1 }
+
+certAutoPilotCertRenewed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a certificate was renewed and the new version
+        stored. certAutoPilotEventType is cert.renewed. It clears
+        certAutoPilotCertExpiringSoon, certAutoPilotCertExpired and
+        certAutoPilotCertRenewalFailed for the same certificate."
+    ::= { certAutoPilotNotifications 2 }
+
+certAutoPilotCertExpiringSoon NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a certificate reached one of its expiry alert
+        thresholds. certAutoPilotEventType is cert.expiring_soon.
+        Cleared by certAutoPilotCertRenewed for the same certificate."
+    ::= { certAutoPilotNotifications 3 }
+
+certAutoPilotCertExpired NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a certificate expired. certAutoPilotEventType is
+        cert.expired. Cleared by certAutoPilotCertRenewed for the same
+        certificate."
+    ::= { certAutoPilotNotifications 4 }
+
+certAutoPilotCertRenewalFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an attempt to renew a certificate failed.
+        certAutoPilotEventType is cert.renewal_failed. Cleared by
+        certAutoPilotCertRenewed for the same certificate."
+    ::= { certAutoPilotNotifications 5 }
+
+certAutoPilotCertIssuanceFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an attempt to issue a certificate for the first time
+        failed. certAutoPilotEventType is cert.issuance_failed.
+        Cleared by certAutoPilotCertIssued for the same certificate."
+    ::= { certAutoPilotNotifications 6 }
+
+certAutoPilotCertRevoked NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a certificate, or one of its versions, was revoked
+        at the certificate authority. certAutoPilotEventType is
+        cert.revoked."
+    ::= { certAutoPilotNotifications 7 }
+
+certAutoPilotCertRevokeDetected NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a revocation check found that the certificate
+        authority revoked a certificate CertAutoPilot holds.
+        certAutoPilotEventType is cert.revocation_detected."
+    ::= { certAutoPilotNotifications 8 }
+
+certAutoPilotCertRevokeFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an attempt to revoke a certificate failed.
+        certAutoPilotEventType is cert.revocation_failed."
+    ::= { certAutoPilotNotifications 9 }
+
+certAutoPilotCertChainWarning NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when the chain stored with a new certificate version
+        could not be built as chosen. certAutoPilotEventType is
+        cert.chain_warning."
+    ::= { certAutoPilotNotifications 10 }
+
+certAutoPilotCertChainChanged NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when the certificate authority delivered a chain that
+        ends at another root than the previous version.
+        certAutoPilotEventType is cert.chain_changed."
+    ::= { certAutoPilotNotifications 11 }
+
+certAutoPilotChainCertExpiring NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a CA certificate in the chain catalogue that
+        certificates use is about to expire. certAutoPilotEventType is
+        chain_certificate.expiring."
+    ::= { certAutoPilotNotifications 20 }
+
+certAutoPilotChainCertRevoked NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a CA certificate in the chain catalogue that
+        certificates use was revoked. certAutoPilotEventType is
+        chain_certificate.revoked."
+    ::= { certAutoPilotNotifications 21 }
+
+certAutoPilotDistFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a distribution run did not deploy the certificate to
+        every target. certAutoPilotEventType is distribution.failed.
+        Cleared by certAutoPilotDistSucceeded for the same
+        distribution."
+    ::= { certAutoPilotNotifications 30 }
+
+certAutoPilotDistSucceeded NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a distribution run deployed the certificate to its
+        targets. certAutoPilotEventType is distribution.success. It
+        clears certAutoPilotDistFailed for the same distribution."
+    ::= { certAutoPilotNotifications 31 }
+
+certAutoPilotDistRolledBack NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a distribution was rolled back to an earlier
+        certificate version. certAutoPilotEventType is
+        distribution.rollback_success."
+    ::= { certAutoPilotNotifications 32 }
+
+certAutoPilotDistRollbackFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a distribution rollback failed.
+        certAutoPilotEventType is distribution.rollback_failed."
+    ::= { certAutoPilotNotifications 33 }
+
+certAutoPilotJobFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a background job failed for good.
+        certAutoPilotEventType is job.failed."
+    ::= { certAutoPilotNotifications 34 }
+
+certAutoPilotDomainExpiringSoon NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a tracked domain's registration is about to expire.
+        certAutoPilotEventType is domain.expiring_soon."
+    ::= { certAutoPilotNotifications 40 }
+
+certAutoPilotDomainExpired NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a tracked domain's registration expired.
+        certAutoPilotEventType is domain.expired."
+    ::= { certAutoPilotNotifications 41 }
+
+certAutoPilotDomainDanglingDns NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a tracked domain has a DNS record that points to a
+        resource that no longer exists. certAutoPilotEventType is
+        domain.dangling_dns."
+    ::= { certAutoPilotNotifications 42 }
+
+certAutoPilotDomainDnssecMissing NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a tracked domain has no DNSSEC.
+        certAutoPilotEventType is domain.dnssec_missing."
+    ::= { certAutoPilotNotifications 43 }
+
+certAutoPilotDomainNoDmarc NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a tracked domain has no DMARC record.
+        certAutoPilotEventType is domain.no_dmarc."
+    ::= { certAutoPilotNotifications 44 }
+
+certAutoPilotApprovalRequested NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an operation was submitted for approval.
+        certAutoPilotEventType is approval.requested."
+    ::= { certAutoPilotNotifications 50 }
+
+certAutoPilotApprovalApproved NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an approval request was approved.
+        certAutoPilotEventType is approval.approved."
+    ::= { certAutoPilotNotifications 51 }
+
+certAutoPilotApprovalRejected NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an approval request was rejected.
+        certAutoPilotEventType is approval.rejected."
+    ::= { certAutoPilotNotifications 52 }
+
+certAutoPilotApprovalExecuted NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an approved request was carried out.
+        certAutoPilotEventType is approval.executed."
+    ::= { certAutoPilotNotifications 53 }
+
+certAutoPilotApprovalExpired NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an approval request expired without a decision.
+        certAutoPilotEventType is approval.expired."
+    ::= { certAutoPilotNotifications 54 }
+
+certAutoPilotDiscNewCert NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when discovery found a certificate it had not seen
+        before. certAutoPilotEventType is discovery.new_cert."
+    ::= { certAutoPilotNotifications 60 }
+
+certAutoPilotDiscCertChanged NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when discovery saw a server serve another certificate, or
+        change its TLS settings. certAutoPilotEventType is
+        discovery.cert_changed."
+    ::= { certAutoPilotNotifications 61 }
+
+certAutoPilotDiscCertExpiring NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a discovered certificate reached one of its expiry
+        alert thresholds. certAutoPilotEventType is
+        discovery.cert_expiring."
+    ::= { certAutoPilotNotifications 62 }
+
+certAutoPilotDiscCertExpired NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a discovered certificate expired.
+        certAutoPilotEventType is discovery.cert_expired."
+    ::= { certAutoPilotNotifications 63 }
+
+certAutoPilotDiscEndpointGone NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a server discovery saw before no longer answers.
+        certAutoPilotEventType is discovery.endpoint_gone."
+    ::= { certAutoPilotNotifications 64 }
+
+certAutoPilotDiscFindingOpened NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when discovery opened, reopened or raised the severity of
+        a finding. certAutoPilotEventType is discovery.finding_opened."
+    ::= { certAutoPilotNotifications 65 }
+
+certAutoPilotDiscKexDowngraded NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a server stopped using a quantum-safe key exchange.
+        certAutoPilotEventType is discovery.kex_downgraded."
+    ::= { certAutoPilotNotifications 66 }
+
+certAutoPilotDiscNameUncovered NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a server's new certificate no longer covers a name
+        the server answered for. certAutoPilotEventType is
+        discovery.name_uncovered."
+    ::= { certAutoPilotNotifications 67 }
+
+certAutoPilotTestNotification NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an administrator pressed Test on the SNMP
+        notification channel. certAutoPilotEventType is test. It
+        reports no event."
+    ::= { certAutoPilotNotifications 99 }
+
+--
+-- Conformance
+--
+
+certAutoPilotEventObjectsGroup OBJECT-GROUP
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName,
+                  certAutoPilotCertificateName,
+                  certAutoPilotPrimaryDomain,
+                  certAutoPilotExpiresAt,
+                  certAutoPilotDaysLeft
+                }
+    STATUS      current
+    DESCRIPTION
+        "The objects CertAutoPilot notifications carry."
+    ::= { certAutoPilotGroups 1 }
+
+certAutoPilotNotificationsGroup NOTIFICATION-GROUP
+    NOTIFICATIONS {
+                  certAutoPilotCertIssued,
+                  certAutoPilotCertRenewed,
+                  certAutoPilotCertExpiringSoon,
+                  certAutoPilotCertExpired,
+                  certAutoPilotCertRenewalFailed,
+                  certAutoPilotCertIssuanceFailed,
+                  certAutoPilotCertRevoked,
+                  certAutoPilotCertRevokeDetected,
+                  certAutoPilotCertRevokeFailed,
+                  certAutoPilotCertChainWarning,
+                  certAutoPilotCertChainChanged,
+                  certAutoPilotChainCertExpiring,
+                  certAutoPilotChainCertRevoked,
+                  certAutoPilotDistFailed,
+                  certAutoPilotDistSucceeded,
+                  certAutoPilotDistRolledBack,
+                  certAutoPilotDistRollbackFailed,
+                  certAutoPilotJobFailed,
+                  certAutoPilotDomainExpiringSoon,
+                  certAutoPilotDomainExpired,
+                  certAutoPilotDomainDanglingDns,
+                  certAutoPilotDomainDnssecMissing,
+                  certAutoPilotDomainNoDmarc,
+                  certAutoPilotApprovalRequested,
+                  certAutoPilotApprovalApproved,
+                  certAutoPilotApprovalRejected,
+                  certAutoPilotApprovalExecuted,
+                  certAutoPilotApprovalExpired,
+                  certAutoPilotDiscNewCert,
+                  certAutoPilotDiscCertChanged,
+                  certAutoPilotDiscCertExpiring,
+                  certAutoPilotDiscCertExpired,
+                  certAutoPilotDiscEndpointGone,
+                  certAutoPilotDiscFindingOpened,
+                  certAutoPilotDiscKexDowngraded,
+                  certAutoPilotDiscNameUncovered,
+                  certAutoPilotTestNotification
+                }
+    STATUS      current
+    DESCRIPTION
+        "The notifications CertAutoPilot sends through an SNMP
+        notification channel."
+    ::= { certAutoPilotGroups 2 }
+
+certAutoPilotCompliance MODULE-COMPLIANCE
+    STATUS      current
+    DESCRIPTION
+        "The compliance statement for CertAutoPilot servers that send
+        notifications through an SNMP notification channel."
+    MODULE      -- this module
+        MANDATORY-GROUPS {
+            certAutoPilotEventObjectsGroup,
+            certAutoPilotNotificationsGroup
+        }
+    ::= { certAutoPilotCompliances 1 }
+
 END
+

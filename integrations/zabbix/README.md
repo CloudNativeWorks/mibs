@@ -1,7 +1,7 @@
 # Zabbix
 
-**Status: no templates yet.** No CloudNativeWorks product exposes data
-through SNMP, and the MIB modules define no managed objects, so there is
+**Status: no templates yet.** No CloudNativeWorks module defines objects
+that can be read with GET yet (CertAutoPilot only sends notifications), so there is
 nothing for a Zabbix template to collect.
 
 This directory will hold Zabbix templates (YAML export format) for each

@@ -1,7 +1,8 @@
 # LibreNMS
 
-**Status: no discovery definitions yet.** No CloudNativeWorks product
-exposes data through SNMP, and the MIB modules define no managed objects.
+**Status: no discovery definitions yet.** No CloudNativeWorks module
+defines objects that can be read with GET yet (CertAutoPilot only sends
+notifications).
 
 This directory will hold LibreNMS OS discovery and polling definitions
 (keyed on product `sysObjectID` values under each product's `Identities`

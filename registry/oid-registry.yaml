@@ -188,6 +188,622 @@ allocations:
     introduced_version: "0.1.0"
     description: "Parent of CertAutoPilot identity values, such as sysObjectID values."
 
+  - oid: "1.3.6.1.4.1.67885.2.1.1"
+    name: certAutoPilotEventObjects
+    parent: "1.3.6.1.4.1.67885.2.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of the objects CertAutoPilot notifications carry."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.1"
+    name: certAutoPilotEventType
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.2"
+    name: certAutoPilotSeverity
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.3"
+    name: certAutoPilotEventId
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.4"
+    name: certAutoPilotEventTime
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.5"
+    name: certAutoPilotProjectName
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.6"
+    name: certAutoPilotResourceType
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.7"
+    name: certAutoPilotResourceId
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.8"
+    name: certAutoPilotResourceName
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.9"
+    name: certAutoPilotSummary
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.10"
+    name: certAutoPilotDetailUrl
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.11"
+    name: certAutoPilotNodeName
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.12"
+    name: certAutoPilotCertificateName
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.13"
+    name: certAutoPilotPrimaryDomain
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.14"
+    name: certAutoPilotExpiresAt
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.1.1.15"
+    name: certAutoPilotDaysLeft
+    parent: "1.3.6.1.4.1.67885.2.1.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: object
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Object carried by CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.1"
+    name: certAutoPilotCertIssued
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.issued event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.2"
+    name: certAutoPilotCertRenewed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.renewed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.3"
+    name: certAutoPilotCertExpiringSoon
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.expiring_soon event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.4"
+    name: certAutoPilotCertExpired
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.expired event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.5"
+    name: certAutoPilotCertRenewalFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.renewal_failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.6"
+    name: certAutoPilotCertIssuanceFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.issuance_failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.7"
+    name: certAutoPilotCertRevoked
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.revoked event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.8"
+    name: certAutoPilotCertRevokeDetected
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.revocation_detected event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.9"
+    name: certAutoPilotCertRevokeFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.revocation_failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.10"
+    name: certAutoPilotCertChainWarning
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.chain_warning event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.11"
+    name: certAutoPilotCertChainChanged
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the cert.chain_changed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.20"
+    name: certAutoPilotChainCertExpiring
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the chain_certificate.expiring event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.21"
+    name: certAutoPilotChainCertRevoked
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the chain_certificate.revoked event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.30"
+    name: certAutoPilotDistFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the distribution.failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.31"
+    name: certAutoPilotDistSucceeded
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the distribution.success event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.32"
+    name: certAutoPilotDistRolledBack
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the distribution.rollback_success event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.33"
+    name: certAutoPilotDistRollbackFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the distribution.rollback_failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.34"
+    name: certAutoPilotJobFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the job.failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.40"
+    name: certAutoPilotDomainExpiringSoon
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the domain.expiring_soon event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.41"
+    name: certAutoPilotDomainExpired
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the domain.expired event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.42"
+    name: certAutoPilotDomainDanglingDns
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the domain.dangling_dns event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.43"
+    name: certAutoPilotDomainDnssecMissing
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the domain.dnssec_missing event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.44"
+    name: certAutoPilotDomainNoDmarc
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the domain.no_dmarc event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.50"
+    name: certAutoPilotApprovalRequested
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the approval.requested event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.51"
+    name: certAutoPilotApprovalApproved
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the approval.approved event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.52"
+    name: certAutoPilotApprovalRejected
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the approval.rejected event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.53"
+    name: certAutoPilotApprovalExecuted
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the approval.executed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.54"
+    name: certAutoPilotApprovalExpired
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the approval.expired event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.60"
+    name: certAutoPilotDiscNewCert
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.new_cert event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.61"
+    name: certAutoPilotDiscCertChanged
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.cert_changed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.62"
+    name: certAutoPilotDiscCertExpiring
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.cert_expiring event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.63"
+    name: certAutoPilotDiscCertExpired
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.cert_expired event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.64"
+    name: certAutoPilotDiscEndpointGone
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.endpoint_gone event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.65"
+    name: certAutoPilotDiscFindingOpened
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.finding_opened event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.66"
+    name: certAutoPilotDiscKexDowngraded
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.kex_downgraded event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.67"
+    name: certAutoPilotDiscNameUncovered
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the discovery.name_uncovered event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.99"
+    name: certAutoPilotTestNotification
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Notification for the test notification."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.1.1"
+    name: certAutoPilotCompliance
+    parent: "1.3.6.1.4.1.67885.2.2.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: compliance
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Compliance statement for CertAutoPilot SNMP notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.2.1"
+    name: certAutoPilotEventObjectsGroup
+    parent: "1.3.6.1.4.1.67885.2.2.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: group
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "OBJECT-GROUP of the objects CertAutoPilot notifications carry."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.2.2"
+    name: certAutoPilotNotificationsGroup
+    parent: "1.3.6.1.4.1.67885.2.2.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: group
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "NOTIFICATION-GROUP of the CertAutoPilot notifications."
+
   - oid: "1.3.6.1.4.1.67885.3"
     name: clusterEye
     parent: "1.3.6.1.4.1.67885"

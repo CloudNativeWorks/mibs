@@ -10,11 +10,12 @@ authority for every OID allocated below the CloudNativeWorks enterprise
 number. Monitoring systems load the MIB modules from here, and product
 teams request their OIDs here.
 
-> **Current status.** The modules in this repository define the OID
-> structure only. They contain no managed objects and no notifications yet,
-> and no CloudNativeWorks product exposes data through SNMP today. Objects
-> are added, and announced in the [changelog](CHANGELOG.md), as each
-> product's SNMP support is specified.
+> **Current status.** `CERTAUTOPILOT-MIB` defines the notifications of
+> CertAutoPilot's SNMP notification channel (SNMPv2c or SNMPv3, trap or
+> inform) and the objects they carry. No module defines objects that can be
+> read with GET yet, and the other product modules define the OID structure
+> only. Objects are added, and announced in the [changelog](CHANGELOG.md),
+> as each product's SNMP support is specified.
 
 ## Enterprise number
 
@@ -144,8 +145,8 @@ Every change is validated locally and in CI with the same commands.
 | Debian / Ubuntu | `sudo apt-get install snmp smitools python3-venv` |
 
 The Python packages (PyYAML, jsonschema) are installed into `.venv/` from
-the hash-pinned `requirements.txt`. The SMIv2 base modules (`SNMPv2-SMI`,
-`SNMPv2-TC`, `SNMPv2-CONF`) are not stored in this repository: `make setup`
+the hash-pinned `requirements.txt`. The standard base modules (`SNMPv2-SMI`,
+`SNMPv2-TC`, `SNMPv2-CONF`, `SNMP-FRAMEWORK-MIB`) are not stored in this repository: `make setup`
 downloads them from a pinned Net-SNMP commit into `.cache/base-mibs/` and
 verifies their SHA-256 (see [`scripts/base-mibs.txt`](scripts/base-mibs.txt)).
 That way validation uses the same files on every platform, including

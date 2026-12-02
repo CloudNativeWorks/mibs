@@ -25,6 +25,19 @@ Planned as the first release, `0.1.0`.
   module identities (`.100.1.2` to `.100.1.5`) and the registration
   structure of each product branch (`Notifications` `.0`, `Objects` `.1`,
   `Conformance` `.2` with `Compliances` `.2.1` and `Groups` `.2.2`,
-  `Identities` `.3`). No managed objects or notifications are defined.
+  `Identities` `.3`).
+- `CERTAUTOPILOT-MIB`: the notifications of CertAutoPilot's SNMP
+  notification channel, one per event type, under
+  `certAutoPilotNotifications` (`1.3.6.1.4.1.67885.2.0`): `.1` to `.11`
+  certificates, `.20` and `.21` the chain catalogue, `.30` to `.34`
+  distribution and jobs, `.40` to `.44` tracked domains, `.50` to `.54`
+  approvals, `.60` to `.67` discovery and `.99` the test notification.
+  The objects they carry, all `accessible-for-notify`, under
+  `certAutoPilotEventObjects` (`.2.1.1`, objects `.1` to `.15`), the
+  groups `certAutoPilotEventObjectsGroup` (`.2.2.2.1`) and
+  `certAutoPilotNotificationsGroup` (`.2.2.2.2`), and the compliance
+  statement `certAutoPilotCompliance` (`.2.2.1.1`).
+- `scripts/base-mibs.txt`: `SNMP-FRAMEWORK-MIB` (RFC 3411), imported for
+  `SnmpAdminString`.
 - OID registry (`registry/oid-registry.yaml`) and its JSON Schema.
 - Validation tooling, tests, CI and release workflows.
