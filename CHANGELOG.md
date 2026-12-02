@@ -10,7 +10,9 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
-Planned as the first release, `0.1.0`.
+## [0.1.0] - 2026-12-02
+
+The first release.
 
 ### Added
 
