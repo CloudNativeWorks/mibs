@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Apache-2.0
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: validate (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    env:
+      MIBCTL: .venv/bin/python scripts/mibctl.py
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # tags and history for the compatibility check
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install SNMP tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends snmp smitools
+
+      - name: Install SNMP tools (macOS)
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: brew install net-snmp libsmi
+
+      - name: Set up environment
+        run: make setup
+
+      - name: 1. Registry schema validation
+        run: $MIBCTL registry
+
+      - name: 2. MIB syntax validation
+        run: |
+          $MIBCTL lint
+          $MIBCTL deps
+
+      - name: 3. Registry consistency validation
+        run: |
+          $MIBCTL consistency
+          $MIBCTL resolve
+
+      - name: 4. Backward compatibility validation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          refs=()
+          if [ -n "$BASE_SHA" ] && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            refs=(--ref "$BASE_SHA")
+          fi
+          $MIBCTL compat "${refs[@]}"
+
+      - name: 5. Automated tests
+        run: make test
+
+      - name: 6. Release artifact validation
+        run: make package VERSION=0.0.0-ci

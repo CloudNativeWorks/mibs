@@ -1,0 +1,129 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright 2026 Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+-- Sanayi A.S. (CloudNativeWorks)
+
+CLOUDNATIVEWORKS-MIB DEFINITIONS ::= BEGIN
+
+--
+-- Root SMI module of CloudNativeWorks.
+--
+-- IANA Private Enterprise Number: 67885
+-- Enterprise root OID:            1.3.6.1.4.1.67885
+--
+-- This module registers the enterprise root and the company-level
+-- branches below it. It defines no managed objects. Every other
+-- CloudNativeWorks MIB module imports its anchor from this module.
+--
+-- The authoritative list of allocations is registry/oid-registry.yaml
+-- in https://github.com/CloudNativeWorks/mibs. A numeric OID that has
+-- been published is never changed and never reused.
+--
+
+IMPORTS
+    MODULE-IDENTITY, OBJECT-IDENTITY, enterprises
+        FROM SNMPv2-SMI;          -- RFC 2578
+
+cloudNativeWorks MODULE-IDENTITY
+    LAST-UPDATED "202612020000Z"
+    ORGANIZATION
+        "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+        Sanayi A.S. (CloudNativeWorks)"
+    CONTACT-INFO
+        "CloudNativeWorks
+
+        Web:    https://cloudnativeworks.com
+        Issues: https://github.com/CloudNativeWorks/mibs/issues"
+    DESCRIPTION
+        "The root SMI module of CloudNativeWorks, registered under
+        the IANA Private Enterprise Number 67885.
+
+        Company-level allocations below the enterprise root:
+
+          1    elchi            Elchi product branch
+          2    certAutoPilot    CertAutoPilot product branch
+          3    clusterEye       ClusterEye product branch
+          4    mergePilot       MergePilot product branch
+          100  cnwCommon        Definitions shared by all products
+          200  cnwExperimental  Experimental, non-production allocations
+
+        All other sub-identifiers are unallocated."
+    REVISION      "202612020000Z"
+    DESCRIPTION
+        "Initial version."
+    ::= { enterprises 67885 }
+
+--
+-- Product branches
+--
+
+elchi OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for the Elchi product family.
+        The ELCHI-MIB module defines the structure below it."
+    ::= { cloudNativeWorks 1 }
+
+certAutoPilot OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for the CertAutoPilot product family.
+        The CERTAUTOPILOT-MIB module defines the structure below it."
+    ::= { cloudNativeWorks 2 }
+
+clusterEye OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for the ClusterEye product family.
+        The CLUSTEREYE-MIB module defines the structure below it."
+    ::= { cloudNativeWorks 3 }
+
+mergePilot OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for the MergePilot product family.
+        The MERGEPILOT-MIB module defines the structure below it."
+    ::= { cloudNativeWorks 4 }
+
+--
+-- Shared definitions
+--
+
+cnwCommon OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for definitions that are shared by
+        more than one CloudNativeWorks product."
+    ::= { cloudNativeWorks 100 }
+
+cnwModuleIds OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for the MODULE-IDENTITY values of
+        CloudNativeWorks production MIB modules other than this one.
+
+        Module identities are kept in this branch so that they never
+        share a numeric OID with a product branch or with any object
+        that a module defines."
+    ::= { cnwCommon 1 }
+
+--
+-- Experimental allocations
+--
+
+cnwExperimental OBJECT-IDENTITY
+    STATUS      current
+    DESCRIPTION
+        "The registration point for experimental definitions.
+
+        Definitions below this branch are for development and testing
+        only. A production module must not define, import or reference
+        anything below this branch. An experimental definition is never
+        promoted in place: a production definition is given a new OID
+        in the appropriate product branch, and the experimental OID is
+        retired and never reused.
+
+        An experimental module registers its MODULE-IDENTITY below this
+        branch, not below cnwModuleIds."
+    ::= { cloudNativeWorks 200 }
+
+END

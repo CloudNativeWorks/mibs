@@ -1,0 +1,431 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# CloudNativeWorks OID registry: the allocation authority for every OID
+# below the IANA Private Enterprise Number 67885 (1.3.6.1.4.1.67885).
+#
+# Rules (enforced by `make validate`, see docs/oid-allocation.md):
+#   * An entry is never deleted once it has been released. Retire it with
+#     status `deprecated` or `obsolete` instead.
+#   * oid, name, parent, product, module, type, allocation_date and
+#     introduced_version never change once released.
+#   * Every non-reserved entry must match a definition in mibs/, and every
+#     definition in mibs/ below the PEN must have an entry here.
+#   * New product-level allocations need maintainer approval.
+#
+# Quote every OID, date and version so that YAML keeps them as strings.
+
+schema_version: 1
+
+enterprise:
+  organization: "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve Sanayi A.S. (CloudNativeWorks)"
+  pen: 67885
+  root_oid: "1.3.6.1.4.1.67885"
+  iana_registry: "https://www.iana.org/assignments/enterprise-numbers/"
+
+allocations:
+  - oid: "1.3.6.1.4.1.67885"
+    name: cloudNativeWorks
+    parent: "1.3.6.1.4.1"
+    product: shared
+    module: CLOUDNATIVEWORKS-MIB
+    type: root
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Enterprise root of CloudNativeWorks (IANA PEN 67885). MODULE-IDENTITY of CLOUDNATIVEWORKS-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.1"
+    name: elchi
+    parent: "1.3.6.1.4.1.67885"
+    product: elchi
+    module: CLOUDNATIVEWORKS-MIB
+    type: product
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Registration point of the Elchi product family."
+
+  - oid: "1.3.6.1.4.1.67885.1.0"
+    name: elchiNotifications
+    parent: "1.3.6.1.4.1.67885.1"
+    product: elchi
+    module: ELCHI-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of Elchi NOTIFICATION-TYPE definitions."
+
+  - oid: "1.3.6.1.4.1.67885.1.1"
+    name: elchiObjects
+    parent: "1.3.6.1.4.1.67885.1"
+    product: elchi
+    module: ELCHI-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of Elchi managed objects."
+
+  - oid: "1.3.6.1.4.1.67885.1.2"
+    name: elchiConformance
+    parent: "1.3.6.1.4.1.67885.1"
+    product: elchi
+    module: ELCHI-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of Elchi conformance information."
+
+  - oid: "1.3.6.1.4.1.67885.1.2.1"
+    name: elchiCompliances
+    parent: "1.3.6.1.4.1.67885.1.2"
+    product: elchi
+    module: ELCHI-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of Elchi MODULE-COMPLIANCE statements."
+
+  - oid: "1.3.6.1.4.1.67885.1.2.2"
+    name: elchiGroups
+    parent: "1.3.6.1.4.1.67885.1.2"
+    product: elchi
+    module: ELCHI-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of Elchi OBJECT-GROUP and NOTIFICATION-GROUP definitions."
+
+  - oid: "1.3.6.1.4.1.67885.1.3"
+    name: elchiIdentities
+    parent: "1.3.6.1.4.1.67885.1"
+    product: elchi
+    module: ELCHI-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of Elchi identity values, such as sysObjectID values."
+
+  - oid: "1.3.6.1.4.1.67885.2"
+    name: certAutoPilot
+    parent: "1.3.6.1.4.1.67885"
+    product: certAutoPilot
+    module: CLOUDNATIVEWORKS-MIB
+    type: product
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Registration point of the CertAutoPilot product family."
+
+  - oid: "1.3.6.1.4.1.67885.2.0"
+    name: certAutoPilotNotifications
+    parent: "1.3.6.1.4.1.67885.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of CertAutoPilot NOTIFICATION-TYPE definitions."
+
+  - oid: "1.3.6.1.4.1.67885.2.1"
+    name: certAutoPilotObjects
+    parent: "1.3.6.1.4.1.67885.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of CertAutoPilot managed objects."
+
+  - oid: "1.3.6.1.4.1.67885.2.2"
+    name: certAutoPilotConformance
+    parent: "1.3.6.1.4.1.67885.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of CertAutoPilot conformance information."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.1"
+    name: certAutoPilotCompliances
+    parent: "1.3.6.1.4.1.67885.2.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of CertAutoPilot MODULE-COMPLIANCE statements."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.2"
+    name: certAutoPilotGroups
+    parent: "1.3.6.1.4.1.67885.2.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of CertAutoPilot OBJECT-GROUP and NOTIFICATION-GROUP definitions."
+
+  - oid: "1.3.6.1.4.1.67885.2.3"
+    name: certAutoPilotIdentities
+    parent: "1.3.6.1.4.1.67885.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of CertAutoPilot identity values, such as sysObjectID values."
+
+  - oid: "1.3.6.1.4.1.67885.3"
+    name: clusterEye
+    parent: "1.3.6.1.4.1.67885"
+    product: clusterEye
+    module: CLOUDNATIVEWORKS-MIB
+    type: product
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Registration point of the ClusterEye product family."
+
+  - oid: "1.3.6.1.4.1.67885.3.0"
+    name: clusterEyeNotifications
+    parent: "1.3.6.1.4.1.67885.3"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of ClusterEye NOTIFICATION-TYPE definitions."
+
+  - oid: "1.3.6.1.4.1.67885.3.1"
+    name: clusterEyeObjects
+    parent: "1.3.6.1.4.1.67885.3"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of ClusterEye managed objects."
+
+  - oid: "1.3.6.1.4.1.67885.3.2"
+    name: clusterEyeConformance
+    parent: "1.3.6.1.4.1.67885.3"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of ClusterEye conformance information."
+
+  - oid: "1.3.6.1.4.1.67885.3.2.1"
+    name: clusterEyeCompliances
+    parent: "1.3.6.1.4.1.67885.3.2"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of ClusterEye MODULE-COMPLIANCE statements."
+
+  - oid: "1.3.6.1.4.1.67885.3.2.2"
+    name: clusterEyeGroups
+    parent: "1.3.6.1.4.1.67885.3.2"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of ClusterEye OBJECT-GROUP and NOTIFICATION-GROUP definitions."
+
+  - oid: "1.3.6.1.4.1.67885.3.3"
+    name: clusterEyeIdentities
+    parent: "1.3.6.1.4.1.67885.3"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of ClusterEye identity values, such as sysObjectID values."
+
+  - oid: "1.3.6.1.4.1.67885.4"
+    name: mergePilot
+    parent: "1.3.6.1.4.1.67885"
+    product: mergePilot
+    module: CLOUDNATIVEWORKS-MIB
+    type: product
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Registration point of the MergePilot product family."
+
+  - oid: "1.3.6.1.4.1.67885.4.0"
+    name: mergePilotNotifications
+    parent: "1.3.6.1.4.1.67885.4"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of MergePilot NOTIFICATION-TYPE definitions."
+
+  - oid: "1.3.6.1.4.1.67885.4.1"
+    name: mergePilotObjects
+    parent: "1.3.6.1.4.1.67885.4"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of MergePilot managed objects."
+
+  - oid: "1.3.6.1.4.1.67885.4.2"
+    name: mergePilotConformance
+    parent: "1.3.6.1.4.1.67885.4"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of MergePilot conformance information."
+
+  - oid: "1.3.6.1.4.1.67885.4.2.1"
+    name: mergePilotCompliances
+    parent: "1.3.6.1.4.1.67885.4.2"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of MergePilot MODULE-COMPLIANCE statements."
+
+  - oid: "1.3.6.1.4.1.67885.4.2.2"
+    name: mergePilotGroups
+    parent: "1.3.6.1.4.1.67885.4.2"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of MergePilot OBJECT-GROUP and NOTIFICATION-GROUP definitions."
+
+  - oid: "1.3.6.1.4.1.67885.4.3"
+    name: mergePilotIdentities
+    parent: "1.3.6.1.4.1.67885.4"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Parent of MergePilot identity values, such as sysObjectID values."
+
+  - oid: "1.3.6.1.4.1.67885.100"
+    name: cnwCommon
+    parent: "1.3.6.1.4.1.67885"
+    product: shared
+    module: CLOUDNATIVEWORKS-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Definitions shared by more than one product."
+
+  - oid: "1.3.6.1.4.1.67885.100.1"
+    name: cnwModuleIds
+    parent: "1.3.6.1.4.1.67885.100"
+    product: shared
+    module: CLOUDNATIVEWORKS-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "MODULE-IDENTITY registrations of production MIB modules other than CLOUDNATIVEWORKS-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.100.1.1"
+    name: cnwTcMIB
+    parent: "1.3.6.1.4.1.67885.100.1"
+    product: shared
+    module: CLOUDNATIVEWORKS-TC-MIB
+    type: module-identity
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "MODULE-IDENTITY of CLOUDNATIVEWORKS-TC-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.100.1.2"
+    name: elchiMIB
+    parent: "1.3.6.1.4.1.67885.100.1"
+    product: elchi
+    module: ELCHI-MIB
+    type: module-identity
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "MODULE-IDENTITY of ELCHI-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.100.1.3"
+    name: certAutoPilotMIB
+    parent: "1.3.6.1.4.1.67885.100.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: module-identity
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "MODULE-IDENTITY of CERTAUTOPILOT-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.100.1.4"
+    name: clusterEyeMIB
+    parent: "1.3.6.1.4.1.67885.100.1"
+    product: clusterEye
+    module: CLUSTEREYE-MIB
+    type: module-identity
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "MODULE-IDENTITY of CLUSTEREYE-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.100.1.5"
+    name: mergePilotMIB
+    parent: "1.3.6.1.4.1.67885.100.1"
+    product: mergePilot
+    module: MERGEPILOT-MIB
+    type: module-identity
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "MODULE-IDENTITY of MERGEPILOT-MIB."
+
+  - oid: "1.3.6.1.4.1.67885.200"
+    name: cnwExperimental
+    parent: "1.3.6.1.4.1.67885"
+    product: shared
+    module: CLOUDNATIVEWORKS-MIB
+    type: branch
+    status: active
+    allocation_date: "2026-12-02"
+    introduced_version: "0.1.0"
+    description: "Experimental, non-production definitions. Never used by production modules."

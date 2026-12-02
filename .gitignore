@@ -1,0 +1,17 @@
+# Build output
+/dist/
+
+# Local tooling
+/.venv/
+/.cache/
+__pycache__/
+*.pyc
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local AI agent instructions (not published)
+/.claude/

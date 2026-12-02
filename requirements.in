@@ -1,0 +1,5 @@
+# Direct dependencies of the validation tooling.
+# Regenerate requirements.txt after editing this file:
+#   uv pip compile requirements.in --generate-hashes --universal --python-version 3.10 -o requirements.txt
+PyYAML==6.0.4
+jsonschema==4.26.0

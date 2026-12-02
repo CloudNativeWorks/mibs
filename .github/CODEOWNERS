@@ -1,0 +1,7 @@
+# Every change needs review by a registry maintainer.
+*                @safapehlivan
+
+# Allocation authority and policy.
+/registry/       @safapehlivan
+/mibs/           @safapehlivan
+/docs/oid-allocation.md @safapehlivan

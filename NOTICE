@@ -1,0 +1,15 @@
+CloudNativeWorks SNMP MIB and OID Registry
+Copyright 2026 Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+Sanayi A.S. (CloudNativeWorks)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The license covers only the contents of this repository: the MIB modules,
+the OID registry, the documentation and the validation tooling. It does not
+grant any license to the source code of CloudNativeWorks products, to their
+commercial licenses, or to the names, trademarks and logos of
+CloudNativeWorks and its products.
+
+The SMIv2 base modules used for validation (SNMPv2-SMI, SNMPv2-TC,
+SNMPv2-CONF) are not part of this repository. The tooling downloads them
+from the Net-SNMP project at validation time; see scripts/base-mibs.txt.

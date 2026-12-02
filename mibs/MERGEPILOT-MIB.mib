@@ -1,0 +1,58 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright 2026 Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+-- Sanayi A.S. (CloudNativeWorks)
+
+MERGEPILOT-MIB DEFINITIONS ::= BEGIN
+
+--
+-- SMI module of the MergePilot product family.
+--
+-- This revision defines the registration structure of the
+-- MergePilot branch only. It defines no managed objects and no
+-- notifications. They are added in later revisions as the
+-- product's SNMP support is specified.
+--
+-- MergePilot branch: 1.3.6.1.4.1.67885.4 (mergePilot)
+--
+--   mergePilot.0  mergePilotNotifications  NOTIFICATION-TYPE definitions
+--   mergePilot.1  mergePilotObjects        managed objects
+--   mergePilot.2  mergePilotConformance    compliance statements and groups
+--   mergePilot.3  mergePilotIdentities     identity values, such as sysObjectID
+--
+
+IMPORTS
+    MODULE-IDENTITY
+        FROM SNMPv2-SMI           -- RFC 2578
+    mergePilot, cnwModuleIds
+        FROM CLOUDNATIVEWORKS-MIB;
+
+mergePilotMIB MODULE-IDENTITY
+    LAST-UPDATED "202612020000Z"
+    ORGANIZATION
+        "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+        Sanayi A.S. (CloudNativeWorks)"
+    CONTACT-INFO
+        "CloudNativeWorks
+
+        Web:    https://cloudnativeworks.com
+        Issues: https://github.com/CloudNativeWorks/mibs/issues"
+    DESCRIPTION
+        "The SMI module of the MergePilot product family.
+
+        This revision defines the registration structure of the
+        MergePilot branch. It defines no managed objects and no
+        notifications."
+    REVISION      "202612020000Z"
+    DESCRIPTION
+        "Initial version."
+    ::= { cnwModuleIds 5 }
+
+mergePilotNotifications OBJECT IDENTIFIER ::= { mergePilot 0 }
+mergePilotObjects       OBJECT IDENTIFIER ::= { mergePilot 1 }
+mergePilotConformance   OBJECT IDENTIFIER ::= { mergePilot 2 }
+mergePilotIdentities    OBJECT IDENTIFIER ::= { mergePilot 3 }
+
+mergePilotCompliances   OBJECT IDENTIFIER ::= { mergePilotConformance 1 }
+mergePilotGroups        OBJECT IDENTIFIER ::= { mergePilotConformance 2 }
+
+END

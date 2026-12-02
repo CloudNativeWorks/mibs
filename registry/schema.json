@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CloudNativeWorks/mibs/registry/schema.json",
+  "title": "CloudNativeWorks OID registry",
+  "description": "Structure of registry/oid-registry.yaml. Cross-entry rules (uniqueness, parent links, PEN scope, lifecycle) are enforced by scripts/cnw_registry.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "enterprise", "allocations"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "enterprise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["organization", "pen", "root_oid", "iana_registry"],
+      "properties": {
+        "organization": { "type": "string", "minLength": 1 },
+        "pen": { "type": "integer", "minimum": 1 },
+        "root_oid": { "$ref": "#/$defs/oid" },
+        "iana_registry": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "allocations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/allocation" }
+    }
+  },
+  "$defs": {
+    "oid": {
+      "description": "Dotted-decimal OBJECT IDENTIFIER without a leading dot.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))+$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oid", "name", "parent", "product", "module", "type", "status",
+        "allocation_date", "introduced_version", "description"
+      ],
+      "properties": {
+        "oid": { "$ref": "#/$defs/oid" },
+        "name": {
+          "description": "SMIv2 descriptor (RFC 2578 section 3.1).",
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "maxLength": 64
+        },
+        "parent": { "$ref": "#/$defs/oid" },
+        "product": {
+          "description": "Name of the owning product branch, or 'shared' for company-level allocations.",
+          "type": "string",
+          "pattern": "^(shared|[a-z][A-Za-z0-9]*)$"
+        },
+        "module": {
+          "description": "Name of the MIB module that defines the OID; null only for reserved entries.",
+          "type": ["string", "null"],
+          "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+          "maxLength": 64
+        },
+        "type": {
+          "enum": [
+            "root", "product", "branch", "module-identity", "identity",
+            "object", "notification", "group", "compliance", "capabilities"
+          ]
+        },
+        "status": {
+          "enum": ["active", "reserved", "experimental", "deprecated", "obsolete"]
+        },
+        "allocation_date": { "$ref": "#/$defs/date" },
+        "introduced_version": {
+          "description": "Repository release (SemVer, without the leading 'v') that first published the allocation.",
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "deprecation_date": { "$ref": "#/$defs/date" },
+        "replacement_oid": { "$ref": "#/$defs/oid" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "enum": ["deprecated", "obsolete"] } } },
+          "then": { "required": ["deprecation_date"] },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["deprecation_date"] },
+                { "required": ["replacement_oid"] }
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "not": { "const": "reserved" } } } },
+          "then": { "properties": { "module": { "type": "string" } } }
+        }
+      ]
+    }
+  }
+}

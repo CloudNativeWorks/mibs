@@ -1,0 +1,45 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright 2026 Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+-- Sanayi A.S. (CloudNativeWorks)
+
+CLOUDNATIVEWORKS-TC-MIB DEFINITIONS ::= BEGIN
+
+--
+-- Textual conventions shared by CloudNativeWorks MIB modules.
+--
+-- This module intentionally defines no textual conventions yet.
+-- A textual convention is added here only when:
+--   * two or more product modules need the same definition, and
+--   * no standard textual convention (for example in SNMPv2-TC,
+--     SNMP-FRAMEWORK-MIB, INET-ADDRESS-MIB or HCNUM-TC) already
+--     covers it.
+-- A convention needed by a single product belongs in that
+-- product's own module.
+--
+
+IMPORTS
+    MODULE-IDENTITY
+        FROM SNMPv2-SMI           -- RFC 2578
+    cnwModuleIds
+        FROM CLOUDNATIVEWORKS-MIB;
+
+cnwTcMIB MODULE-IDENTITY
+    LAST-UPDATED "202612020000Z"
+    ORGANIZATION
+        "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
+        Sanayi A.S. (CloudNativeWorks)"
+    CONTACT-INFO
+        "CloudNativeWorks
+
+        Web:    https://cloudnativeworks.com
+        Issues: https://github.com/CloudNativeWorks/mibs/issues"
+    DESCRIPTION
+        "Textual conventions shared by CloudNativeWorks MIB modules.
+
+        No textual conventions are defined in this revision."
+    REVISION      "202612020000Z"
+    DESCRIPTION
+        "Initial version."
+    ::= { cnwModuleIds 1 }
+
+END
