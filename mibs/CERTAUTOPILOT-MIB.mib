@@ -38,7 +38,7 @@ IMPORTS
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612021200Z"
+    LAST-UPDATED "202612030709Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -61,6 +61,12 @@ certAutoPilotMIB MODULE-IDENTITY
 
         Text objects are UTF-8. Load this module in the receiver so
         that they are shown as text rather than as hexadecimal."
+    REVISION      "202612030709Z"
+    DESCRIPTION
+        "Clarified the descriptions of certAutoPilotResourceId,
+        certAutoPilotDetailUrl, certAutoPilotCertificateName,
+        certAutoPilotPrimaryDomain and certAutoPilotDaysLeft. No object
+        or notification changed."
     REVISION      "202612021200Z"
     DESCRIPTION
         "Added the event notifications, the objects they carry, and
@@ -153,7 +159,10 @@ certAutoPilotResourceId OBJECT-TYPE
     DESCRIPTION
         "The identifier of the resource. Together with
         certAutoPilotResourceType it pairs a notification with the one
-        that clears it."
+        that clears it. An identifier longer than 64 octets is sent as
+        'sha256:' followed by the first 32 lower-case hexadecimal digits
+        of its SHA-256, never shortened: the same identifier always gives
+        the same value."
     ::= { certAutoPilotEventObjects 7 }
 
 certAutoPilotResourceName OBJECT-TYPE
@@ -182,7 +191,10 @@ certAutoPilotDetailUrl OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "A link to the resource in the CertAutoPilot web interface.
-        Empty when CertAutoPilot has no public address configured."
+        Empty when CertAutoPilot has no public address configured, when
+        the link is longer than 255 octets, or when the notification
+        needs its room to stay within one datagram. The agent never
+        sends a shortened link."
     ::= { certAutoPilotEventObjects 10 }
 
 certAutoPilotNodeName OBJECT-TYPE
@@ -200,7 +212,9 @@ certAutoPilotCertificateName OBJECT-TYPE
     MAX-ACCESS  accessible-for-notify
     STATUS      current
     DESCRIPTION
-        "The name of the certificate the event is about."
+        "The name of the certificate the event is about. The agent may
+        shorten the value to keep the notification within one
+        datagram."
     ::= { certAutoPilotEventObjects 12 }
 
 certAutoPilotPrimaryDomain OBJECT-TYPE
@@ -208,7 +222,9 @@ certAutoPilotPrimaryDomain OBJECT-TYPE
     MAX-ACCESS  accessible-for-notify
     STATUS      current
     DESCRIPTION
-        "The primary domain name of the certificate."
+        "The primary domain name of the certificate. The agent may
+        shorten the value to keep the notification within one
+        datagram."
     ::= { certAutoPilotEventObjects 13 }
 
 certAutoPilotExpiresAt OBJECT-TYPE
@@ -225,8 +241,9 @@ certAutoPilotDaysLeft OBJECT-TYPE
     MAX-ACCESS  accessible-for-notify
     STATUS      current
     DESCRIPTION
-        "Whole days until the certificate expires; negative once it has
-        expired."
+        "Whole days until the certificate expires: rounded up while it
+        is valid (1 on its last day), and -1 from the moment it has
+        expired until a full day later, lower after that. Never 0."
     ::= { certAutoPilotEventObjects 15 }
 
 --

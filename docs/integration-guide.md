@@ -92,8 +92,11 @@ authUser log <user> priv
   `SHA-512`. Privacy: `AES` (AES-128) and, when Net-SNMP is built with
   Blumenthal AES support, `AES192` and `AES256`. The Ubuntu 24.04 package
   supports them; the Homebrew build does not (`unknown privProtocol`).
-- A notification with a wrong community or passphrase is dropped without a
-  log line. An inform then times out on the sender.
+- A trap with a wrong community or passphrase, and an SNMPv2c inform with a
+  wrong community, is dropped without a log line; the inform then times out
+  on the sender. An SNMPv3 inform with an unknown user or a wrong
+  passphrase is answered with a report at once, and CertAutoPilot records
+  it as refused credentials (not retried).
 - For SNMPv3 traps the receiver checks the sender's engine time (RFC 3414,
   a window of about 150 seconds). Keep the clocks of every CertAutoPilot
   node synchronised with NTP, or use informs.

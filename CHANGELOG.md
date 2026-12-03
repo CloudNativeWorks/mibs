@@ -10,6 +10,21 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Changed
+
+- `CERTAUTOPILOT-MIB`: clearer descriptions of `certAutoPilotResourceId`
+  (an identifier longer than 64 octets is sent as a SHA-256 digest, never
+  cut), `certAutoPilotDetailUrl` (when it is empty),
+  `certAutoPilotCertificateName` and `certAutoPilotPrimaryDomain` (the agent
+  may shorten them) and `certAutoPilotDaysLeft` (rounded up while valid,
+  `-1` right after expiry, never `0`). New `REVISION` `202612030709Z`; no
+  object or notification changed.
+
+### Fixed
+
+- `docs/integration-guide.md`: an SNMPv3 inform with an unknown user or a
+  wrong passphrase is answered with a report at once; it does not time out.
+
 ## [0.1.0] - 2026-12-02
 
 The first release.
