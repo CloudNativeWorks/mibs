@@ -10,6 +10,8 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-03
+
 ### Added
 
 - `integrations/librenms/`: a LibreNMS trap handler for every
