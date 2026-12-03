@@ -10,6 +10,8 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
 ### Changed
 
 - `CERTAUTOPILOT-MIB`: clearer descriptions of `certAutoPilotResourceId`
