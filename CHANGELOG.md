@@ -10,6 +10,17 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Added
+
+- `integrations/librenms/`: a LibreNMS trap handler for every
+  CertAutoPilot notification (readable line, severity from
+  `certAutoPilotSeverity`, clearing notifications as Ok), its configuration
+  lines and tests; tested against LibreNMS 26.11.0.
+- `integrations/zabbix/`: the Zabbix 7.0 template *CertAutoPilot by SNMP
+  traps* — problems for the notifications that need attention, closed by
+  the clearing notification of the same resource; tested against Zabbix
+  7.0.32.
+
 ## [0.1.1] - 2026-12-03
 
 ### Changed

@@ -46,13 +46,19 @@ Until the products define objects, there is nothing to walk; see
 Zabbix uses Net-SNMP to translate OIDs. Copy the `.mib` files into the
 Net-SNMP MIB directory of the Zabbix server and proxies (for example
 `/usr/share/snmp/mibs`), and restart them. Items can then use symbolic
-OIDs. See [`integrations/zabbix/`](../integrations/zabbix/).
+OIDs. For CertAutoPilot notifications, the template in
+[`integrations/zabbix/`](../integrations/zabbix/) opens a problem for the
+ones that need attention and closes it when the clearing notification for
+the same resource arrives.
 
 ## LibreNMS
 
 Place the modules in a vendor directory under LibreNMS's `mibs/` tree (for
-example `mibs/cloudnativeworks/`). Device discovery definitions are added
-when products expose objects. See [`integrations/librenms/`](../integrations/librenms/).
+example `mibs/cloudnativeworks/`). Without a handler, LibreNMS logs every
+CertAutoPilot notification as one Info line; the trap handler in
+[`integrations/librenms/`](../integrations/librenms/) logs a readable line at
+the notification's own severity. Device discovery definitions are added when
+products expose objects.
 
 ## PRTG
 

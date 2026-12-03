@@ -1,0 +1,151 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: 25a2bc354e3a44778eb78e1a366b6bd3
+      name: Templates/Applications
+  templates:
+    - uuid: e3ef2bfc7e5644b4a03728b6a64c256b
+      template: 'CertAutoPilot by SNMP traps'
+      name: 'CertAutoPilot by SNMP traps'
+      description: 'Receives every notification of CloudNativeWorks CertAutoPilot (CERTAUTOPILOT-MIB, 1.3.6.1.4.1.67885.2) and opens problems for the ones that need attention; a certificate renewed or issued, or a distribution that succeeded, closes the problem of the same resource (tag ''resource''). Link it to a host whose SNMP interface has the address the notifications come from (the CertAutoPilot node, or the NAT address in front of it). Requires the CertAutoPilot MIB modules on the snmptrapd that writes the Zabbix trap file.'
+      vendor:
+        name: CloudNativeWorks
+        version: 7.0-1
+      groups:
+        - name: Templates/Applications
+      items:
+        - uuid: d83a878ed8824b01a7e4919ce6aef2a6
+          name: 'CertAutoPilot: notifications'
+          type: SNMP_TRAP
+          key: 'snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"]'
+          delay: '0'
+          history: 31d
+          trends: '0'
+          value_type: LOG
+          description: 'Every CertAutoPilot notification, as written by snmptrapd (MIB names, one object per line).'
+          tags:
+            - tag: component
+              value: certautopilot
+          triggers:
+            - uuid: 82baddb23c90451aa9b150de889b32a6
+              expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(Cert(ExpiringSoon|Expired|RenewalFailed))[[:space:]]")=1 and find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","certAutoPilotSeverity.0 = 3")=1'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(CertRenewed)[[:space:]]")=1'
+              correlation_mode: TAG_VALUE
+              correlation_tag: resource
+              name: 'Certificate needs attention (critical)'
+              event_name: '{{ITEM.VALUE}.regsub("certAutoPilotSummary.0 = ([^[:cntrl:]]*)", \1)}'
+              priority: HIGH
+              description: 'A certificate expires within days, has expired, or its renewal failed (CertAutoPilot severity critical). Closed by certAutoPilotCertRenewed for the same certificate.'
+              type: MULTIPLE
+              manual_close: 'YES'
+              tags:
+                - tag: resource
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceId.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: project
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotProjectName.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: resource_type
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceType.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: scope
+                  value: notice
+            - uuid: 30813b8d6cf54921b8c4b4c40fc01561
+              expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(Cert(ExpiringSoon|Expired|RenewalFailed))[[:space:]]")=1 and find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","certAutoPilotSeverity.0 = [12]")=1'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(CertRenewed)[[:space:]]")=1'
+              correlation_mode: TAG_VALUE
+              correlation_tag: resource
+              name: 'Certificate needs attention'
+              event_name: '{{ITEM.VALUE}.regsub("certAutoPilotSummary.0 = ([^[:cntrl:]]*)", \1)}'
+              priority: WARNING
+              description: 'A certificate reached an expiry alert or its renewal failed (CertAutoPilot severity info or warning). Closed by certAutoPilotCertRenewed for the same certificate.'
+              type: MULTIPLE
+              manual_close: 'YES'
+              tags:
+                - tag: resource
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceId.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: project
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotProjectName.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: resource_type
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceType.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: scope
+                  value: notice
+            - uuid: 194688355ab14287b60e94b4560d9180
+              expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(CertIssuanceFailed)[[:space:]]")=1'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(CertIssued)[[:space:]]")=1'
+              correlation_mode: TAG_VALUE
+              correlation_tag: resource
+              name: 'Certificate issuance failed'
+              event_name: '{{ITEM.VALUE}.regsub("certAutoPilotSummary.0 = ([^[:cntrl:]]*)", \1)}'
+              priority: AVERAGE
+              description: 'The first issuance of a certificate failed. Closed by certAutoPilotCertIssued for the same certificate.'
+              type: MULTIPLE
+              manual_close: 'YES'
+              tags:
+                - tag: resource
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceId.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: project
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotProjectName.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: resource_type
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceType.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: scope
+                  value: notice
+            - uuid: 943a8e6e4da1456da913d7d9997dbd7b
+              expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(Dist(Failed|RollbackFailed))[[:space:]]")=1'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(DistSucceeded)[[:space:]]")=1'
+              correlation_mode: TAG_VALUE
+              correlation_tag: resource
+              name: 'Distribution failed'
+              event_name: '{{ITEM.VALUE}.regsub("certAutoPilotSummary.0 = ([^[:cntrl:]]*)", \1)}'
+              priority: AVERAGE
+              description: 'Deploying a certificate (or rolling a distribution back) failed on at least one target. Closed by certAutoPilotDistSucceeded for the same distribution.'
+              type: MULTIPLE
+              manual_close: 'YES'
+              tags:
+                - tag: resource
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceId.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: project
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotProjectName.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: resource_type
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceType.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: scope
+                  value: notice
+            - uuid: 6029a0ea3b8b499eaab8c414053755c7
+              expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","certAutoPilotSeverity.0 = 3")=1 and find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(Cert(ExpiringSoon|Expired|RenewalFailed|IssuanceFailed)|Dist(Failed|RollbackFailed))[[:space:]]")=0'
+              recovery_mode: NONE
+              correlation_mode: DISABLED
+              name: 'CertAutoPilot critical event'
+              event_name: '{{ITEM.VALUE}.regsub("certAutoPilotSummary.0 = ([^[:cntrl:]]*)", \1)}'
+              priority: HIGH
+              description: 'Any other CertAutoPilot notification of severity critical (revocation, chain certificate, tracked domain, Discovery). It has no clearing notification: close it by hand.'
+              type: MULTIPLE
+              manual_close: 'YES'
+              tags:
+                - tag: resource
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceId.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: project
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotProjectName.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: resource_type
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceType.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: scope
+                  value: notice
+            - uuid: 7c88e5831b9c4385a1ae1de047f245c1
+              expression: 'find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","certAutoPilotSeverity.0 = 2")=1 and find(/CertAutoPilot by SNMP traps/snmptrap["CERTAUTOPILOT-MIB::certAutoPilot"],,"regexp","snmpTrapOID.0 = CERTAUTOPILOT-MIB::certAutoPilot(Cert(ExpiringSoon|Expired|RenewalFailed|IssuanceFailed)|Dist(Failed|RollbackFailed))[[:space:]]")=0'
+              recovery_mode: NONE
+              correlation_mode: DISABLED
+              name: 'CertAutoPilot warning event'
+              event_name: '{{ITEM.VALUE}.regsub("certAutoPilotSummary.0 = ([^[:cntrl:]]*)", \1)}'
+              priority: WARNING
+              description: 'Any other CertAutoPilot notification of severity warning. It has no clearing notification: close it by hand.'
+              type: MULTIPLE
+              manual_close: 'YES'
+              tags:
+                - tag: resource
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceId.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: project
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotProjectName.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: resource_type
+                  value: '{{ITEM.VALUE}.regsub("certAutoPilotResourceType.0 = ([^[:cntrl:]]*)", \1)}'
+                - tag: scope
+                  value: notice
