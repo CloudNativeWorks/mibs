@@ -10,6 +10,15 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Changed
+
+- `CERTAUTOPILOT-MIB`: the description of `certAutoPilotDiscCertChanged`
+  (`1.3.6.1.4.1.67885.2.0.61`) now says when it is sent since CertAutoPilot
+  1.7.9 — a server name that begins to serve a certificate of another key
+  type, or goes back for the first time to a certificate it served by
+  turns, and one notification per server name. New `REVISION`
+  `202612081732Z`; no object or notification changed.
+
 ## [0.1.2] - 2026-12-03
 
 ### Added

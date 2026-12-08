@@ -38,7 +38,7 @@ IMPORTS
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612030709Z"
+    LAST-UPDATED "202612081732Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -61,6 +61,12 @@ certAutoPilotMIB MODULE-IDENTITY
 
         Text objects are UTF-8. Load this module in the receiver so
         that they are shown as text rather than as hexadecimal."
+    REVISION      "202612081732Z"
+    DESCRIPTION
+        "Clarified when certAutoPilotDiscCertChanged is sent: a server
+        name that begins to serve a further certificate or goes back to
+        one it served by turns, one notification per server name. No
+        object or notification changed."
     REVISION      "202612030709Z"
     DESCRIPTION
         "Clarified the descriptions of certAutoPilotResourceId,
@@ -864,8 +870,15 @@ certAutoPilotDiscCertChanged NOTIFICATION-TYPE
                 }
     STATUS      current
     DESCRIPTION
-        "Sent when discovery saw a server serve another certificate, or
-        change its TLS settings. certAutoPilotEventType is
+        "Sent when discovery saw a server name serve another
+        certificate, begin to serve a certificate of another key type
+        beside the one it served, go back for the first time to a
+        certificate it served by turns within the last 30 days (a load
+        balancer serving several), or change its TLS settings while
+        keeping its certificate. One notification per server name;
+        names of one server that serve the same certificates share it,
+        and certAutoPilotResourceId identifies the first certificate
+        that changed. certAutoPilotEventType is
         discovery.cert_changed."
     ::= { certAutoPilotNotifications 61 }
 
