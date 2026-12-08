@@ -10,6 +10,8 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-08
+
 ### Changed
 
 - `CERTAUTOPILOT-MIB`: the description of `certAutoPilotDiscCertChanged`
