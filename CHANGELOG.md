@@ -10,6 +10,8 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 
 - `CERTAUTOPILOT-MIB`: the SPKI pinning notifications of CertAutoPilot
