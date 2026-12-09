@@ -10,6 +10,24 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Added
+
+- `CERTAUTOPILOT-MIB`: the SPKI pinning notifications of CertAutoPilot
+  1.8.0 — `certAutoPilotPinSetChanged` (`1.3.6.1.4.1.67885.2.0.12`),
+  `certAutoPilotPinBackupLow` (`.13`), `certAutoPilotPinRotationBlocked`
+  (`.14`), `certAutoPilotPinKeyCompromised` (`.15`),
+  `certAutoPilotPinReleaseNeeded` (`.16`) and `certAutoPilotPinRotationDone`
+  (`.17`), in the new `certAutoPilotPinNotificationsGroup`
+  (`1.3.6.1.4.1.67885.2.2.2.3`), and `certAutoPilotCompliance2`
+  (`1.3.6.1.4.1.67885.2.2.1.2`), which requires it. New `REVISION`
+  `202612091921Z`; no object changed.
+- `integrations/librenms/snmptraps-entries.php`: the six notifications.
+
+### Deprecated
+
+- `certAutoPilotCompliance` (`1.3.6.1.4.1.67885.2.2.1.1`), superseded by
+  `certAutoPilotCompliance2`.
+
 ## [0.1.3] - 2026-12-08
 
 ### Changed

@@ -38,7 +38,7 @@ IMPORTS
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612081732Z"
+    LAST-UPDATED "202612091921Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -61,6 +61,15 @@ certAutoPilotMIB MODULE-IDENTITY
 
         Text objects are UTF-8. Load this module in the receiver so
         that they are shown as text rather than as hexadecimal."
+    REVISION      "202612091921Z"
+    DESCRIPTION
+        "Added the SPKI pinning notifications
+        certAutoPilotPinSetChanged, certAutoPilotPinBackupLow,
+        certAutoPilotPinRotationBlocked, certAutoPilotPinKeyCompromised,
+        certAutoPilotPinReleaseNeeded and certAutoPilotPinRotationDone
+        (CertAutoPilot 1.8.0) in the new certAutoPilotPinNotificationsGroup,
+        and certAutoPilotCompliance2, which requires it;
+        certAutoPilotCompliance is deprecated. No object changed."
     REVISION      "202612081732Z"
     DESCRIPTION
         "Clarified when certAutoPilotDiscCertChanged is sent: a server
@@ -486,6 +495,143 @@ certAutoPilotCertChainChanged NOTIFICATION-TYPE
         ends at another root than the previous version.
         certAutoPilotEventType is cert.chain_changed."
     ::= { certAutoPilotNotifications 11 }
+
+certAutoPilotPinSetChanged NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when the SPKI pin set of a pinned certificate changes:
+        a new backup key was made, a key left the set, or a key
+        change finished. The pin set gets a new version number; apps
+        that pin the certificate ship the new set.
+        certAutoPilotEventType is cert.pin_set_changed."
+    ::= { certAutoPilotNotifications 12 }
+
+certAutoPilotPinBackupLow NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when fewer backup keys of a pinned certificate than its
+        threshold are in every supported production app release (once
+        each time the number falls below the threshold).
+        certAutoPilotEventType is cert.pin_backup_low."
+    ::= { certAutoPilotNotifications 13 }
+
+certAutoPilotPinRotationBlocked NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a key change of a pinned certificate cannot happen
+        and the certificate would otherwise keep or use a key it
+        should not: no backup key is ready, the active key was marked
+        compromised without a ready backup, a leaf with another key
+        was refused, a reservation was left by an operation that
+        ended, or a node of an older version runs beside pinned
+        certificates.
+        certAutoPilotEventType is cert.pin_rotation_blocked."
+    ::= { certAutoPilotNotifications 14 }
+
+certAutoPilotPinKeyCompromised NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a key of a pinned certificate is marked compromised.
+        The key is not used, rolled back to or handed out again.
+        certAutoPilotEventType is cert.pin_key_compromised."
+    ::= { certAutoPilotNotifications 15 }
+
+certAutoPilotPinReleaseNeeded NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a pinned certificate's next key change is due (or
+        due within 14 days) and no backup key is in every supported
+        production app release: an app release that ships the current
+        pin set is needed.
+        certAutoPilotEventType is cert.pin_publication_required."
+    ::= { certAutoPilotNotifications 16 }
+
+certAutoPilotPinRotationDone NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a key change of a pinned certificate is finished: the
+        new key is deployed (or the deployment was confirmed) and the
+        previous key left the pin set.
+        certAutoPilotEventType is cert.pin_rotation_completed."
+    ::= { certAutoPilotNotifications 17 }
 
 certAutoPilotChainCertExpiring NOTIFICATION-TYPE
     OBJECTS     {
@@ -1098,7 +1244,35 @@ certAutoPilotNotificationsGroup NOTIFICATION-GROUP
         notification channel."
     ::= { certAutoPilotGroups 2 }
 
+certAutoPilotPinNotificationsGroup NOTIFICATION-GROUP
+    NOTIFICATIONS {
+                  certAutoPilotPinSetChanged,
+                  certAutoPilotPinBackupLow,
+                  certAutoPilotPinRotationBlocked,
+                  certAutoPilotPinKeyCompromised,
+                  certAutoPilotPinReleaseNeeded,
+                  certAutoPilotPinRotationDone
+                }
+    STATUS      current
+    DESCRIPTION
+        "The SPKI pinning notifications (CertAutoPilot 1.8.0 and
+        later)."
+    ::= { certAutoPilotGroups 3 }
+
 certAutoPilotCompliance MODULE-COMPLIANCE
+    STATUS      deprecated
+    DESCRIPTION
+        "The compliance statement for CertAutoPilot servers before the
+        SPKI pinning notifications. Superseded by
+        certAutoPilotCompliance2."
+    MODULE      -- this module
+        MANDATORY-GROUPS {
+            certAutoPilotEventObjectsGroup,
+            certAutoPilotNotificationsGroup
+        }
+    ::= { certAutoPilotCompliances 1 }
+
+certAutoPilotCompliance2 MODULE-COMPLIANCE
     STATUS      current
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers that send
@@ -1106,9 +1280,10 @@ certAutoPilotCompliance MODULE-COMPLIANCE
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
-            certAutoPilotNotificationsGroup
+            certAutoPilotNotificationsGroup,
+            certAutoPilotPinNotificationsGroup
         }
-    ::= { certAutoPilotCompliances 1 }
+    ::= { certAutoPilotCompliances 2 }
 
 END
 

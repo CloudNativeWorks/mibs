@@ -485,6 +485,72 @@ allocations:
     introduced_version: "0.1.0"
     description: "Notification for the cert.chain_changed event."
 
+  - oid: "1.3.6.1.4.1.67885.2.0.12"
+    name: certAutoPilotPinSetChanged
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Notification for the cert.pin_set_changed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.13"
+    name: certAutoPilotPinBackupLow
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Notification for the cert.pin_backup_low event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.14"
+    name: certAutoPilotPinRotationBlocked
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Notification for the cert.pin_rotation_blocked event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.15"
+    name: certAutoPilotPinKeyCompromised
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Notification for the cert.pin_key_compromised event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.16"
+    name: certAutoPilotPinReleaseNeeded
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Notification for the cert.pin_publication_required event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.17"
+    name: certAutoPilotPinRotationDone
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Notification for the cert.pin_rotation_completed event."
+
   - oid: "1.3.6.1.4.1.67885.2.0.20"
     name: certAutoPilotChainCertExpiring
     parent: "1.3.6.1.4.1.67885.2.0"
@@ -777,10 +843,23 @@ allocations:
     product: certAutoPilot
     module: CERTAUTOPILOT-MIB
     type: compliance
-    status: active
+    status: deprecated
     allocation_date: "2026-12-02"
     introduced_version: "0.1.0"
     description: "Compliance statement for CertAutoPilot SNMP notifications."
+    deprecation_date: "2026-12-09"
+    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.2"
+
+  - oid: "1.3.6.1.4.1.67885.2.2.1.2"
+    name: certAutoPilotCompliance2
+    parent: "1.3.6.1.4.1.67885.2.2.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: compliance
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "Compliance statement for CertAutoPilot SNMP notifications, with the SPKI pinning notifications."
 
   - oid: "1.3.6.1.4.1.67885.2.2.2.1"
     name: certAutoPilotEventObjectsGroup
@@ -803,6 +882,17 @@ allocations:
     allocation_date: "2026-12-02"
     introduced_version: "0.1.0"
     description: "NOTIFICATION-GROUP of the CertAutoPilot notifications."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.2.3"
+    name: certAutoPilotPinNotificationsGroup
+    parent: "1.3.6.1.4.1.67885.2.2.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: group
+    status: active
+    allocation_date: "2026-12-09"
+    introduced_version: "0.2.0"
+    description: "NOTIFICATION-GROUP of the CertAutoPilot SPKI pinning notifications."
 
   - oid: "1.3.6.1.4.1.67885.3"
     name: clusterEye

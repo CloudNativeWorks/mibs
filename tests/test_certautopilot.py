@@ -69,9 +69,14 @@ class CertAutoPilotModule(unittest.TestCase):
             with self.subTest(notification=name):
                 self.assertEqual(objects, COMMON_OBJECTS)
 
-    def test_every_notification_is_in_the_notification_group(self):
-        members = group_members(self.text, "certAutoPilotNotificationsGroup", "NOTIFICATIONS")
-        self.assertIsNotNone(members)
+    def test_every_notification_is_in_a_notification_group(self):
+        # A published group never changes; later notifications get their
+        # own group (certAutoPilotPinNotificationsGroup, 0.2.0).
+        members = []
+        for group in ("certAutoPilotNotificationsGroup", "certAutoPilotPinNotificationsGroup"):
+            m = group_members(self.text, group, "NOTIFICATIONS")
+            self.assertIsNotNone(m, group)
+            members += m
         self.assertEqual(sorted(members), sorted(notifications(self.text)))
 
     def test_event_objects_are_only_sent_in_notifications(self):
