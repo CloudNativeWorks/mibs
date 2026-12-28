@@ -73,7 +73,8 @@ class CertAutoPilotModule(unittest.TestCase):
         # A published group never changes; later notifications get their
         # own group (certAutoPilotPinNotificationsGroup, 0.2.0).
         members = []
-        for group in ("certAutoPilotNotificationsGroup", "certAutoPilotPinNotificationsGroup"):
+        for group in ("certAutoPilotNotificationsGroup", "certAutoPilotPinNotificationsGroup",
+                      "certAutoPilotOrderNotificationsGroup"):
             m = group_members(self.text, group, "NOTIFICATIONS")
             self.assertIsNotNone(m, group)
             members += m

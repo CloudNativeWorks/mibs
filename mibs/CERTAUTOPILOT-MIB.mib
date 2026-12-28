@@ -38,7 +38,7 @@ IMPORTS
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612091921Z"
+    LAST-UPDATED "202612281506Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -61,6 +61,13 @@ certAutoPilotMIB MODULE-IDENTITY
 
         Text objects are UTF-8. Load this module in the receiver so
         that they are shown as text rather than as hexadecimal."
+    REVISION      "202612281506Z"
+    DESCRIPTION
+        "Added the notification certAutoPilotDistOrderStopped
+        (CertAutoPilot 1.8.4) in the new
+        certAutoPilotOrderNotificationsGroup, and
+        certAutoPilotCompliance3, which requires it;
+        certAutoPilotCompliance2 is deprecated. No object changed."
     REVISION      "202612091921Z"
     DESCRIPTION
         "Added the SPKI pinning notifications
@@ -779,6 +786,27 @@ certAutoPilotJobFailed NOTIFICATION-TYPE
         certAutoPilotEventType is job.failed."
     ::= { certAutoPilotNotifications 34 }
 
+certAutoPilotDistOrderStopped NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a distribution in a certificate's deploy order failed
+        for good and the distributions after it are not started.
+        certAutoPilotEventType is distribution.order_stopped."
+    ::= { certAutoPilotNotifications 35 }
+
 certAutoPilotDomainExpiringSoon NOTIFICATION-TYPE
     OBJECTS     {
                   certAutoPilotEventType,
@@ -1259,12 +1287,22 @@ certAutoPilotPinNotificationsGroup NOTIFICATION-GROUP
         later)."
     ::= { certAutoPilotGroups 3 }
 
+certAutoPilotOrderNotificationsGroup NOTIFICATION-GROUP
+    NOTIFICATIONS {
+                  certAutoPilotDistOrderStopped
+                }
+    STATUS      current
+    DESCRIPTION
+        "The deploy order notification (CertAutoPilot 1.8.4 and
+        later)."
+    ::= { certAutoPilotGroups 4 }
+
 certAutoPilotCompliance MODULE-COMPLIANCE
     STATUS      deprecated
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers before the
         SPKI pinning notifications. Superseded by
-        certAutoPilotCompliance2."
+        certAutoPilotCompliance3."
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
@@ -1273,6 +1311,20 @@ certAutoPilotCompliance MODULE-COMPLIANCE
     ::= { certAutoPilotCompliances 1 }
 
 certAutoPilotCompliance2 MODULE-COMPLIANCE
+    STATUS      deprecated
+    DESCRIPTION
+        "The compliance statement for CertAutoPilot servers before the
+        deploy order notification. Superseded by
+        certAutoPilotCompliance3."
+    MODULE      -- this module
+        MANDATORY-GROUPS {
+            certAutoPilotEventObjectsGroup,
+            certAutoPilotNotificationsGroup,
+            certAutoPilotPinNotificationsGroup
+        }
+    ::= { certAutoPilotCompliances 2 }
+
+certAutoPilotCompliance3 MODULE-COMPLIANCE
     STATUS      current
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers that send
@@ -1281,9 +1333,10 @@ certAutoPilotCompliance2 MODULE-COMPLIANCE
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
             certAutoPilotNotificationsGroup,
-            certAutoPilotPinNotificationsGroup
+            certAutoPilotPinNotificationsGroup,
+            certAutoPilotOrderNotificationsGroup
         }
-    ::= { certAutoPilotCompliances 2 }
+    ::= { certAutoPilotCompliances 3 }
 
 END
 

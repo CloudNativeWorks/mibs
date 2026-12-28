@@ -10,6 +10,21 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Added
+
+- `CERTAUTOPILOT-MIB`: `certAutoPilotDistOrderStopped`
+  (`1.3.6.1.4.1.67885.2.0.35`), the deploy order notification of
+  CertAutoPilot 1.8.4, in the new `certAutoPilotOrderNotificationsGroup`
+  (`1.3.6.1.4.1.67885.2.2.2.4`), and `certAutoPilotCompliance3`
+  (`1.3.6.1.4.1.67885.2.2.1.3`), which requires it. New `REVISION`
+  `202612281506Z`; no object changed.
+- `integrations/librenms/snmptraps-entries.php`: the notification.
+
+### Deprecated
+
+- `certAutoPilotCompliance2` (`1.3.6.1.4.1.67885.2.2.1.2`), superseded by
+  `certAutoPilotCompliance3`.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

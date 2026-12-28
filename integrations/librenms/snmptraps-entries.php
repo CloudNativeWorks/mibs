@@ -23,6 +23,7 @@
         'CERTAUTOPILOT-MIB::certAutoPilotDistRolledBack' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDistRollbackFailed' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotJobFailed' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
+        'CERTAUTOPILOT-MIB::certAutoPilotDistOrderStopped' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDomainExpiringSoon' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDomainExpired' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDomainDanglingDns' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
