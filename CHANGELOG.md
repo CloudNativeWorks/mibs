@@ -10,6 +10,8 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
 ### Added
 
 - `CERTAUTOPILOT-MIB`: `certAutoPilotDomainCheckProblem`
