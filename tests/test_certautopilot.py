@@ -74,7 +74,7 @@ class CertAutoPilotModule(unittest.TestCase):
         # own group (certAutoPilotPinNotificationsGroup, 0.2.0).
         members = []
         for group in ("certAutoPilotNotificationsGroup", "certAutoPilotPinNotificationsGroup",
-                      "certAutoPilotOrderNotificationsGroup"):
+                      "certAutoPilotOrderNotificationsGroup", "certAutoPilotDomainCheckGroup"):
             m = group_members(self.text, group, "NOTIFICATIONS")
             self.assertIsNotNone(m, group)
             members += m

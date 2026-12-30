@@ -10,6 +10,21 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Added
+
+- `CERTAUTOPILOT-MIB`: `certAutoPilotDomainCheckProblem`
+  (`1.3.6.1.4.1.67885.2.0.45`), the domain check notification of
+  CertAutoPilot 1.8.4, in the new `certAutoPilotDomainCheckGroup`
+  (`1.3.6.1.4.1.67885.2.2.2.5`), and `certAutoPilotCompliance4`
+  (`1.3.6.1.4.1.67885.2.2.1.4`), which requires it. New `REVISION`
+  `202612301637Z`; no object changed.
+- `integrations/librenms/snmptraps-entries.php`: the notification.
+
+### Deprecated
+
+- `certAutoPilotCompliance3` (`1.3.6.1.4.1.67885.2.2.1.3`), superseded by
+  `certAutoPilotCompliance4`.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added

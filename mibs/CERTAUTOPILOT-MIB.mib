@@ -38,7 +38,7 @@ IMPORTS
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612281506Z"
+    LAST-UPDATED "202612301637Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -61,6 +61,13 @@ certAutoPilotMIB MODULE-IDENTITY
 
         Text objects are UTF-8. Load this module in the receiver so
         that they are shown as text rather than as hexadecimal."
+    REVISION      "202612301637Z"
+    DESCRIPTION
+        "Added the notification certAutoPilotDomainCheckProblem
+        (CertAutoPilot 1.8.4) in the new
+        certAutoPilotDomainCheckGroup, and certAutoPilotCompliance4,
+        which requires it; certAutoPilotCompliance3 is deprecated.
+        No object changed."
     REVISION      "202612281506Z"
     DESCRIPTION
         "Added the notification certAutoPilotDistOrderStopped
@@ -908,6 +915,28 @@ certAutoPilotDomainNoDmarc NOTIFICATION-TYPE
         certAutoPilotEventType is domain.no_dmarc."
     ::= { certAutoPilotNotifications 44 }
 
+certAutoPilotDomainCheckProblem NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when a check of a tracked domain found its name servers,
+        its DNSSEC signatures or its e-mail records broken; the summary
+        names the domain. certAutoPilotEventType is
+        domain.check_problem."
+    ::= { certAutoPilotNotifications 45 }
+
 certAutoPilotApprovalRequested NOTIFICATION-TYPE
     OBJECTS     {
                   certAutoPilotEventType,
@@ -1297,12 +1326,22 @@ certAutoPilotOrderNotificationsGroup NOTIFICATION-GROUP
         later)."
     ::= { certAutoPilotGroups 4 }
 
+certAutoPilotDomainCheckGroup NOTIFICATION-GROUP
+    NOTIFICATIONS {
+                  certAutoPilotDomainCheckProblem
+                }
+    STATUS      current
+    DESCRIPTION
+        "The domain check notification (CertAutoPilot 1.8.4 and
+        later)."
+    ::= { certAutoPilotGroups 5 }
+
 certAutoPilotCompliance MODULE-COMPLIANCE
     STATUS      deprecated
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers before the
         SPKI pinning notifications. Superseded by
-        certAutoPilotCompliance3."
+        certAutoPilotCompliance4."
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
@@ -1315,7 +1354,7 @@ certAutoPilotCompliance2 MODULE-COMPLIANCE
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers before the
         deploy order notification. Superseded by
-        certAutoPilotCompliance3."
+        certAutoPilotCompliance4."
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
@@ -1325,6 +1364,21 @@ certAutoPilotCompliance2 MODULE-COMPLIANCE
     ::= { certAutoPilotCompliances 2 }
 
 certAutoPilotCompliance3 MODULE-COMPLIANCE
+    STATUS      deprecated
+    DESCRIPTION
+        "The compliance statement for CertAutoPilot servers before the
+        domain check notification. Superseded by
+        certAutoPilotCompliance4."
+    MODULE      -- this module
+        MANDATORY-GROUPS {
+            certAutoPilotEventObjectsGroup,
+            certAutoPilotNotificationsGroup,
+            certAutoPilotPinNotificationsGroup,
+            certAutoPilotOrderNotificationsGroup
+        }
+    ::= { certAutoPilotCompliances 3 }
+
+certAutoPilotCompliance4 MODULE-COMPLIANCE
     STATUS      current
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers that send
@@ -1334,9 +1388,10 @@ certAutoPilotCompliance3 MODULE-COMPLIANCE
             certAutoPilotEventObjectsGroup,
             certAutoPilotNotificationsGroup,
             certAutoPilotPinNotificationsGroup,
-            certAutoPilotOrderNotificationsGroup
+            certAutoPilotOrderNotificationsGroup,
+            certAutoPilotDomainCheckGroup
         }
-    ::= { certAutoPilotCompliances 3 }
+    ::= { certAutoPilotCompliances 4 }
 
 END
 

@@ -29,6 +29,7 @@
         'CERTAUTOPILOT-MIB::certAutoPilotDomainDanglingDns' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDomainDnssecMissing' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDomainNoDmarc' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
+        'CERTAUTOPILOT-MIB::certAutoPilotDomainCheckProblem' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotApprovalRequested' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotApprovalApproved' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotApprovalRejected' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
