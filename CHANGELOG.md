@@ -10,6 +10,23 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+### Added
+
+- `CERTAUTOPILOT-MIB`: `certAutoPilotAcmeAccountCreated`
+  (`1.3.6.1.4.1.67885.2.0.70`), `certAutoPilotAcmeOrderFailed`
+  (`1.3.6.1.4.1.67885.2.0.71`) and `certAutoPilotAcmeCertWithheld`
+  (`1.3.6.1.4.1.67885.2.0.72`), the ACME server notifications of
+  CertAutoPilot 1.8.4, in the new `certAutoPilotAcmeServerGroup`
+  (`1.3.6.1.4.1.67885.2.2.2.6`), and `certAutoPilotCompliance5`
+  (`1.3.6.1.4.1.67885.2.2.1.5`), which requires it. New `REVISION`
+  `202701020352Z`; no object changed.
+- `integrations/librenms/snmptraps-entries.php`: the three notifications.
+
+### Deprecated
+
+- `certAutoPilotCompliance4` (`1.3.6.1.4.1.67885.2.2.1.4`), superseded by
+  `certAutoPilotCompliance5`.
+
 ## [0.4.0] - 2026-12-30
 
 ### Added

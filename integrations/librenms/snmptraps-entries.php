@@ -43,4 +43,7 @@
         'CERTAUTOPILOT-MIB::certAutoPilotDiscFindingOpened' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDiscKexDowngraded' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotDiscNameUncovered' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
+        'CERTAUTOPILOT-MIB::certAutoPilotAcmeAccountCreated' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
+        'CERTAUTOPILOT-MIB::certAutoPilotAcmeOrderFailed' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
+        'CERTAUTOPILOT-MIB::certAutoPilotAcmeCertWithheld' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,
         'CERTAUTOPILOT-MIB::certAutoPilotTestNotification' => LibreNMS\Snmptrap\Handlers\CertAutoPilotNotification::class,

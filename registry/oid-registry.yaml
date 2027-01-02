@@ -848,6 +848,39 @@ allocations:
     introduced_version: "0.1.0"
     description: "Notification for the discovery.name_uncovered event."
 
+  - oid: "1.3.6.1.4.1.67885.2.0.70"
+    name: certAutoPilotAcmeAccountCreated
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2027-01-02"
+    introduced_version: "0.5.0"
+    description: "Notification for the acme_server.account_created event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.71"
+    name: certAutoPilotAcmeOrderFailed
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2027-01-02"
+    introduced_version: "0.5.0"
+    description: "Notification for the acme_server.order_failed event."
+
+  - oid: "1.3.6.1.4.1.67885.2.0.72"
+    name: certAutoPilotAcmeCertWithheld
+    parent: "1.3.6.1.4.1.67885.2.0"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: notification
+    status: active
+    allocation_date: "2027-01-02"
+    introduced_version: "0.5.0"
+    description: "Notification for the acme_server.certificate_withheld event."
+
   - oid: "1.3.6.1.4.1.67885.2.0.99"
     name: certAutoPilotTestNotification
     parent: "1.3.6.1.4.1.67885.2.0"
@@ -870,7 +903,7 @@ allocations:
     introduced_version: "0.1.0"
     description: "Compliance statement for CertAutoPilot SNMP notifications."
     deprecation_date: "2026-12-09"
-    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.4"
+    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.5"
 
   - oid: "1.3.6.1.4.1.67885.2.2.1.2"
     name: certAutoPilotCompliance2
@@ -883,7 +916,7 @@ allocations:
     introduced_version: "0.2.0"
     description: "Compliance statement for CertAutoPilot SNMP notifications, with the SPKI pinning notifications."
     deprecation_date: "2026-12-28"
-    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.4"
+    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.5"
 
   - oid: "1.3.6.1.4.1.67885.2.2.1.3"
     name: certAutoPilotCompliance3
@@ -896,7 +929,7 @@ allocations:
     introduced_version: "0.3.0"
     description: "Compliance statement for CertAutoPilot SNMP notifications, with the deploy order notification."
     deprecation_date: "2026-12-30"
-    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.4"
+    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.5"
 
   - oid: "1.3.6.1.4.1.67885.2.2.1.4"
     name: certAutoPilotCompliance4
@@ -904,10 +937,23 @@ allocations:
     product: certAutoPilot
     module: CERTAUTOPILOT-MIB
     type: compliance
-    status: active
+    status: deprecated
     allocation_date: "2026-12-30"
     introduced_version: "0.4.0"
     description: "Compliance statement for CertAutoPilot SNMP notifications, with the domain check notification."
+    deprecation_date: "2027-01-02"
+    replacement_oid: "1.3.6.1.4.1.67885.2.2.1.5"
+
+  - oid: "1.3.6.1.4.1.67885.2.2.1.5"
+    name: certAutoPilotCompliance5
+    parent: "1.3.6.1.4.1.67885.2.2.1"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: compliance
+    status: active
+    allocation_date: "2027-01-02"
+    introduced_version: "0.5.0"
+    description: "Compliance statement for CertAutoPilot SNMP notifications, with the ACME server notifications."
 
   - oid: "1.3.6.1.4.1.67885.2.2.2.1"
     name: certAutoPilotEventObjectsGroup
@@ -963,6 +1009,17 @@ allocations:
     allocation_date: "2026-12-30"
     introduced_version: "0.4.0"
     description: "NOTIFICATION-GROUP of the CertAutoPilot domain check notification."
+
+  - oid: "1.3.6.1.4.1.67885.2.2.2.6"
+    name: certAutoPilotAcmeServerGroup
+    parent: "1.3.6.1.4.1.67885.2.2.2"
+    product: certAutoPilot
+    module: CERTAUTOPILOT-MIB
+    type: group
+    status: active
+    allocation_date: "2027-01-02"
+    introduced_version: "0.5.0"
+    description: "NOTIFICATION-GROUP of the CertAutoPilot ACME server notifications."
 
   - oid: "1.3.6.1.4.1.67885.3"
     name: clusterEye

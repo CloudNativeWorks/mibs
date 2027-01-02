@@ -38,7 +38,7 @@ IMPORTS
         FROM CLOUDNATIVEWORKS-MIB;
 
 certAutoPilotMIB MODULE-IDENTITY
-    LAST-UPDATED "202612301637Z"
+    LAST-UPDATED "202701020352Z"
     ORGANIZATION
         "Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve
         Sanayi A.S. (CloudNativeWorks)"
@@ -61,6 +61,13 @@ certAutoPilotMIB MODULE-IDENTITY
 
         Text objects are UTF-8. Load this module in the receiver so
         that they are shown as text rather than as hexadecimal."
+    REVISION      "202701020352Z"
+    DESCRIPTION
+        "Added the notifications certAutoPilotAcmeAccountCreated,
+        certAutoPilotAcmeOrderFailed and certAutoPilotAcmeCertWithheld
+        (CertAutoPilot 1.8.4) in the new certAutoPilotAcmeServerGroup,
+        and certAutoPilotCompliance5, which requires it;
+        certAutoPilotCompliance4 is deprecated. No object changed."
     REVISION      "202612301637Z"
     DESCRIPTION
         "Added the notification certAutoPilotDomainCheckProblem
@@ -1207,6 +1214,71 @@ certAutoPilotDiscNameUncovered NOTIFICATION-TYPE
         discovery.name_uncovered."
     ::= { certAutoPilotNotifications 67 }
 
+certAutoPilotAcmeAccountCreated NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an ACME client opened an account at an ACME profile
+        of CertAutoPilot's own ACME server. certAutoPilotEventType is
+        acme_server.account_created."
+    ::= { certAutoPilotNotifications 70 }
+
+certAutoPilotAcmeOrderFailed NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when an order of an ACME client at an ACME profile was
+        refused or ended without a certificate; at most once a day
+        for one account and one set of names. certAutoPilotEventType
+        is acme_server.order_failed."
+    ::= { certAutoPilotNotifications 71 }
+
+certAutoPilotAcmeCertWithheld NOTIFICATION-TYPE
+    OBJECTS     {
+                  certAutoPilotEventType,
+                  certAutoPilotSeverity,
+                  certAutoPilotEventId,
+                  certAutoPilotEventTime,
+                  certAutoPilotProjectName,
+                  certAutoPilotResourceType,
+                  certAutoPilotResourceId,
+                  certAutoPilotResourceName,
+                  certAutoPilotSummary,
+                  certAutoPilotDetailUrl,
+                  certAutoPilotNodeName
+                }
+    STATUS      current
+    DESCRIPTION
+        "Sent when the certificate authority behind an ACME profile
+        issued a certificate that is not what the client ordered: it
+        is stored and not given to the client. certAutoPilotEventType
+        is acme_server.certificate_withheld."
+    ::= { certAutoPilotNotifications 72 }
+
 certAutoPilotTestNotification NOTIFICATION-TYPE
     OBJECTS     {
                   certAutoPilotEventType,
@@ -1336,12 +1408,24 @@ certAutoPilotDomainCheckGroup NOTIFICATION-GROUP
         later)."
     ::= { certAutoPilotGroups 5 }
 
+certAutoPilotAcmeServerGroup NOTIFICATION-GROUP
+    NOTIFICATIONS {
+                  certAutoPilotAcmeAccountCreated,
+                  certAutoPilotAcmeOrderFailed,
+                  certAutoPilotAcmeCertWithheld
+                }
+    STATUS      current
+    DESCRIPTION
+        "The notifications of CertAutoPilot's own ACME server
+        (CertAutoPilot 1.8.4 and later)."
+    ::= { certAutoPilotGroups 6 }
+
 certAutoPilotCompliance MODULE-COMPLIANCE
     STATUS      deprecated
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers before the
         SPKI pinning notifications. Superseded by
-        certAutoPilotCompliance4."
+        certAutoPilotCompliance5."
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
@@ -1354,7 +1438,7 @@ certAutoPilotCompliance2 MODULE-COMPLIANCE
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers before the
         deploy order notification. Superseded by
-        certAutoPilotCompliance4."
+        certAutoPilotCompliance5."
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
@@ -1368,7 +1452,7 @@ certAutoPilotCompliance3 MODULE-COMPLIANCE
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers before the
         domain check notification. Superseded by
-        certAutoPilotCompliance4."
+        certAutoPilotCompliance5."
     MODULE      -- this module
         MANDATORY-GROUPS {
             certAutoPilotEventObjectsGroup,
@@ -1379,6 +1463,22 @@ certAutoPilotCompliance3 MODULE-COMPLIANCE
     ::= { certAutoPilotCompliances 3 }
 
 certAutoPilotCompliance4 MODULE-COMPLIANCE
+    STATUS      deprecated
+    DESCRIPTION
+        "The compliance statement for CertAutoPilot servers before the
+        notifications of its own ACME server. Superseded by
+        certAutoPilotCompliance5."
+    MODULE      -- this module
+        MANDATORY-GROUPS {
+            certAutoPilotEventObjectsGroup,
+            certAutoPilotNotificationsGroup,
+            certAutoPilotPinNotificationsGroup,
+            certAutoPilotOrderNotificationsGroup,
+            certAutoPilotDomainCheckGroup
+        }
+    ::= { certAutoPilotCompliances 4 }
+
+certAutoPilotCompliance5 MODULE-COMPLIANCE
     STATUS      current
     DESCRIPTION
         "The compliance statement for CertAutoPilot servers that send
@@ -1389,9 +1489,10 @@ certAutoPilotCompliance4 MODULE-COMPLIANCE
             certAutoPilotNotificationsGroup,
             certAutoPilotPinNotificationsGroup,
             certAutoPilotOrderNotificationsGroup,
-            certAutoPilotDomainCheckGroup
+            certAutoPilotDomainCheckGroup,
+            certAutoPilotAcmeServerGroup
         }
-    ::= { certAutoPilotCompliances 4 }
+    ::= { certAutoPilotCompliances 5 }
 
 END
 
