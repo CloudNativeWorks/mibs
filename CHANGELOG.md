@@ -10,6 +10,8 @@ published allocation can be traced to the release that introduced it.
 
 ## [Unreleased]
 
+## [0.5.0] - 2027-01-02
+
 ### Added
 
 - `CERTAUTOPILOT-MIB`: `certAutoPilotAcmeAccountCreated`
